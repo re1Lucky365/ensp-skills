@@ -1,0 +1,17 @@
+# Log directory - keep folder but ignore contents
+log/*
+!log/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
