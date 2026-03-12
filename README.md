@@ -1,16 +1,27 @@
-# eNSP-MCP
+# eNSP-Skills
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-1.1.2+-green.svg)](https://modelcontextprotocol.io/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**eNSP-MCP** 是一个基于 Model Context Protocol (MCP) 的华为网络设备管理工具，用于自动化配置 eNSP 模拟器中的网络设备。
+**eNSP-Skills** 是一个基于 Model Context Protocol (MCP) 的华为网络设备管理工具，用于自动化配置 eNSP 模拟器中的网络设备。
 
 通过 Claude Code 或其他 MCP 客户端，你可以使用自然语言来：
 - 自动发现网络拓扑
 - 批量配置路由器、交换机
 - 部署 OSPF、VLAN 等网络配置
 - 验证网络连通性
+
+## 版本说明
+
+本项目提供两个版本，适配不同的 AI IDE 环境：
+
+| 版本 | 分支 | 适用环境 | 说明 |
+|------|------|----------|------|
+| **通用版** | [`main`](https://github.com/JWM0203/ensp-skills/tree/main) | Claude Code / 其他 MCP 客户端 | 核心 MCP Server + Agent Skill，适用于所有支持 MCP 的客户端 |
+| **Trae 版** | [`for-trae`](https://github.com/JWM0203/ensp-skills/tree/for-trae) | Trae IDE | 在通用版基础上增加 Trae IDE 专用技能定义和自动化脚本集 |
+
+> **快速跳转 Trae 版：** [点击切换到 for-trae 分支](https://github.com/JWM0203/ensp-skills/tree/for-trae)
 
 ## 功能特性
 
@@ -24,7 +35,7 @@
 ## 项目结构
 
 ```
-ensp-mcp/
+ensp-skills/
 ├── ensp/                          # MCP Server 核心代码
 │   ├── src/ensp/
 │   │   ├── server.py              # MCP Server 主入口
@@ -55,9 +66,13 @@ ensp-mcp/
 ### 安装
 
 ```bash
-# 克隆仓库
-git clone https://github.com/yourusername/ensp-mcp.git
-cd ensp-mcp
+# 克隆仓库（通用版）
+git clone https://github.com/JWM0203/ensp-skills.git
+cd ensp-skills
+
+# 或克隆 Trae 版
+git clone -b for-trae https://github.com/JWM0203/ensp-skills.git
+cd ensp-skills
 
 # 安装依赖 (使用 uv)
 cd ensp
@@ -157,6 +172,8 @@ Step 1: 拓扑发现 (只读解析 .topo 文件)
 Step 2: 设备连接 (用户确认端口)
     ↓
 Step 3: 配置部署 (应用配置)
+    ↓
+Step 4: 配置验证 (路由表/配置检查)
 ```
 
 ## 常用配置命令参考
