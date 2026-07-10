@@ -3,6 +3,8 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-1.1.2+-green.svg)](https://modelcontextprotocol.io/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-仓库-181717?style=flat-square&logo=github)](https://github.com/JWM0203/ensp-skills)
+[![Gitee](https://img.shields.io/badge/Gitee-国内镜像-C71D23?style=flat-square&logo=gitee)](https://gitee.com/jwm0302/ensp-skills)
 
 **eNSP-Skills** 是一个基于 Model Context Protocol (MCP) 的华为网络设备管理工具，用于自动化配置 eNSP 模拟器中的网络设备。
 
