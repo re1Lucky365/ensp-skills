@@ -605,6 +605,13 @@ Configurations saved to startup-config.
 5. **MANDATORY verification after configuration**
 6. **MANDATORY multiple `sys` commands to enter system view**
 
+### AP Device (AP2050) Special Rules
+
+- **NEVER send `reboot` via script**: eNSP AP2050 cannot reliably reboot via Telnet command. It will likely hang the device. After configuring AP, only `save` the config, then prompt the user to manually restart the AP in the eNSP GUI (right-click → restart).
+- **AP config requires reboot to take effect**: `ap-address` commands (static IP, gateway, AC address) are written to config but don't apply until the AP is rebooted.
+- **Verification strategy**: After configuring AP, use `display ap-address` to confirm config is written. Then tell the user to manually reboot. After reboot, user can `ping` gateway and AC address from AP to verify.
+- **AP boots slowly**: AP2050 in eNSP takes 60+ seconds to boot. During boot, Telnet shows `#` (busybox shell). Wait for `<Huawei>` prompt before sending commands.
+
 ### Error Handling
 - If device unreachable, skip and continue with others
 - If command fails, log error and report
