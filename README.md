@@ -3,101 +3,103 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/MCP-1.1.2+-green.svg)](https://modelcontextprotocol.io/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![GitHub](https://img.shields.io/badge/GitHub-仓库-181717?style=flat-square&logo=github)](https://github.com/JWM0203/ensp-skills)
-[![Gitee](https://img.shields.io/badge/Gitee-国内镜像-C71D23?style=flat-square&logo=gitee)](https://gitee.com/jwm0302/ensp-skills)
-[![小红书](https://img.shields.io/badge/小红书-视频演示-ff2442?style=flat-square&logoColor=white)](https://www.xiaohongshu.com/discovery/item/69e05cfa000000002103814e?source=webshare&xhsshare=pc_web&xsec_token=ABGfU2IK6CVvFQG9rOKgzesU71akwsozeBAoYH4hfJ6k0=&xsec_source=pc_share)
+[![GitHub](https://img.shields.io/badge/GitHub-repo-181717?style=flat-square&logo=github)](https://github.com/JWM0203/ensp-skills)
+[![Gitee](https://img.shields.io/badge/Gitee-China%20mirror-C71D23?style=flat-square&logo=gitee)](https://gitee.com/jwm0302/ensp-skills)
+[![小红书](https://img.shields.io/badge/小红书-video%20demo-ff2442?style=flat-square&logoColor=white)](https://www.xiaohongshu.com/discovery/item/69e05cfa000000002103814e?source=webshare&xhsshare=pc_web&xsec_token=ABGfU2IK6CVvFQG9rOKgzesU71akwsozeBAoYH4hfJ6k0=&xsec_source=pc_share)
 
-**eNSP-Skills** 是一个基于 Model Context Protocol (MCP) 的华为网络设备管理工具，用于自动化配置 eNSP 模拟器中的网络设备。
+[简体中文](README.zh.md)
 
-通过 Claude Code 或其他 MCP 客户端，你可以使用自然语言来：
-- 自动发现网络拓扑
-- 批量配置路由器、交换机
-- 部署 OSPF、VLAN 等网络配置
-- 验证网络连通性
+**eNSP-Skills** is a lesson-prep "Jarvis" for Huawei network labs, built as Claude Code / MCP skills on top of the eNSP simulator. It bundles two layers:
 
-## 🎬 视频演示
+1. **Device automation core** — an MCP server + Agent Skill that discovers topology, connects over Telnet/SSH, and configures/verifies Huawei routers, switches and WLAN devices in natural language.
+2. **[`ensp-lab-authoring/`](ensp-lab-authoring/SKILL.md) add-on skill** — built on top of the core, it takes a **bare `.topo` with no tutorial at all** and runs the whole lesson-prep pipeline: infer the lab design on paper → deploy for real over Telnet → verify and debug → produce a tutorial `.docx` + summary `.md` + architecture diagrams.
 
-一句话（"按这个文档完成实验，设备在 eNSP 里打开了"）跑完一个真实的华为 WLAN 实验：读实验文档 → 解析拓扑 → 生成配置脚本 → 远程登录 S3700 / S5700 / AC6005 逐台下发 → AP 通过 DHCP Option 43 跨网段注册上线 → ping 验证全部通过；再一句话，根据 Wireshark 抓包自动写出完整的实验总结报告。
+## 🎬 Video demo
 
-[![点击观看完整演示（3 分钟，实验 06：旁挂式三层组网 + 多 SSID + WPA 安全部署）](docs/demo-poster.jpg)](docs/demo.mp4)
+One prompt runs a full Huawei WLAN lab end to end: read the lab doc → parse the topology → generate config scripts → telnet into S3700 / S5700 / AC6005 one by one → APs register across subnets via DHCP Option 43 → ping verification passes; a second prompt turns a Wireshark capture into a complete lab report.
 
-*点击图片观看完整演示视频（约 3 分钟），也可以在 [小红书](https://www.xiaohongshu.com/discovery/item/69e05cfa000000002103814e?source=webshare&xhsshare=pc_web&xsec_token=ABGfU2IK6CVvFQG9rOKgzesU71akwsozeBAoYH4hfJ6k0=&xsec_source=pc_share) 观看：「ensp 网工备课贾维斯——自动化实验 + 教程产出」。*
+[![Watch the 3-minute demo (Lab 06: bypass 3-layer networking + multi-SSID + WPA security)](docs/demo-poster.jpg)](docs/demo.mp4)
 
-> 想要从一个裸 `.topo` 开始"设计实验 → 真机下发 → 产出教程 docx + 总结 md"的全流程备课自动化，请移步姊妹项目 [ensp-lab-authoring](https://github.com/JWM0203/ensp-lab-authoring)。
+*Click the image to watch the full demo (~3 min), or watch it on [Xiaohongshu](https://www.xiaohongshu.com/discovery/item/69e05cfa000000002103814e?source=webshare&xhsshare=pc_web&xsec_token=ABGfU2IK6CVvFQG9rOKgzesU71akwsozeBAoYH4hfJ6k0=&xsec_source=pc_share): "eNSP lesson-prep Jarvis — automated lab + tutorial output".*
 
-## 版本说明
+## Versions
 
-本项目提供两个版本，适配不同的 AI IDE 环境：
+Two branches for different AI IDE environments:
 
-| 版本 | 分支 | 适用环境 | 说明 |
+| Version | Branch | Environment | Notes |
 |------|------|----------|------|
-| **通用版** | [`main`](https://github.com/JWM0203/ensp-skills/tree/main) | Claude Code / 其他 MCP 客户端 | 核心 MCP Server + Agent Skill，适用于所有支持 MCP 的客户端 |
-| **Trae 版** | [`for-trae`](https://github.com/JWM0203/ensp-skills/tree/for-trae) | Trae IDE | 在通用版基础上增加 Trae IDE 专用技能定义和自动化脚本集 |
+| **General** | [`main`](https://github.com/JWM0203/ensp-skills/tree/main) | Claude Code / any MCP client | Core MCP Server + Agent Skill(s), works with any MCP-capable client |
+| **Trae** | [`for-trae`](https://github.com/JWM0203/ensp-skills/tree/for-trae) | Trae IDE | General version plus Trae-specific skill definitions and automation scripts |
 
-> **快速跳转 Trae 版：** [点击切换到 for-trae 分支](https://github.com/JWM0203/ensp-skills/tree/for-trae)
+> **Jump to the Trae branch:** [switch to `for-trae`](https://github.com/JWM0203/ensp-skills/tree/for-trae)
 
-## 功能特性
+## Features
 
-- **拓扑自动发现** - 解析 eNSP `.topo` 文件，自动识别设备和连接关系
-- **Telnet/SSH 连接** - 支持 Telnet 和 SSH 两种连接方式
-- **批量设备配置** - 支持单设备和批量设备配置
-- **配置模板** - 提供常用配置的模板和示例
-- **MCP 集成** - 完整的 MCP Server 实现，可与 Claude Code 集成
-- **Agent Skill** - 提供自动化工作流的 Agent Skill 定义
+- **Topology auto-discovery** — parses eNSP `.topo` files and identifies devices and links
+- **Telnet/SSH connectivity** — either transport supported
+- **Batch device configuration** — single-device or bulk
+- **Config templates** — ready-made templates for common configs
+- **MCP integration** — a full MCP Server implementation, works with Claude Code
+- **Agent Skill** — declarative workflow definitions for automated lab runs
+- **Add-on: zero-tutorial lab authoring** — see [`ensp-lab-authoring/`](ensp-lab-authoring/SKILL.md) below
 
-## 项目结构
+## Project structure
 
 ```
 ensp-skills/
-├── ensp/                          # MCP Server 核心代码
+├── ensp/                          # MCP Server core
 │   ├── src/ensp/
-│   │   ├── server.py              # MCP Server 主入口
-│   │   ├── topo_parser.py         # .topo 文件解析器
-│   │   ├── device_manager.py      # 设备管理器
-│   │   ├── connection.py          # Telnet/SSH 连接管理
-│   │   └── models.py              # 数据模型定义
-│   └── pyproject.toml             # Python 项目配置
-├── topo/                          # 拓扑文件目录（示例 .topo）
-├── docs/                          # 演示视频与配图
-├── data/                          # 缓存数据目录
-├── ensp-config.skill.md           # 基础配置 Skill
-├── ensp-agent.skill.md            # Agent 自动化工作流 Skill
-├── ensp_config.py                 # 独立配置脚本
-├── ensp_server.py                 # 独立 MCP Server
-├── connect_test.py                # 连接测试脚本
-└── README.md                      # 本文件
+│   │   ├── server.py              # MCP Server entry point
+│   │   ├── topo_parser.py         # .topo file parser
+│   │   ├── device_manager.py      # device manager
+│   │   ├── connection.py          # Telnet/SSH connection handling
+│   │   └── models.py              # data models
+│   └── pyproject.toml
+├── ensp-lab-authoring/            # Add-on skill: zero-tutorial full pipeline
+│   ├── SKILL.md / SKILL.zh.md     # canonical (EN) / mirror (ZH)
+│   ├── references/                # 6-phase field manual (topo parsing, precheck,
+│   │                               #  deployment, AP verification, doc generation, KB archive)
+│   ├── scripts/                   # parse_topo.py, telnet_configure.py, make_docx.py, …
+│   ├── examples/                  # full walkthrough of a real lab run
+│   └── templates/                 # doc templates
+├── topo/                          # example .topo files
+├── docs/                          # demo video + poster (shared by both skills)
+├── ensp-config.skill.md           # basic config Skill
+├── ensp-agent.skill.md            # Agent automation workflow Skill
+├── ensp_config.py                 # standalone config script
+├── ensp_server.py                 # standalone MCP Server
+├── connect_test.py                # connectivity test script
+└── README.md / README.zh.md       # this file
 ```
 
-## 快速开始
+## Quick start
 
-### 前置要求
+### Requirements
 
-- Python 3.10 或更高版本（本项目规则限制在conda环境下，需自行删除skills内conda环境调用的提示词）
-- eNSP 模拟器（已启动并配置好设备）
-- [uv](https://github.com/astral-sh/uv) 或 pip 包管理器
+- Python 3.10+ (this project's rules assume a conda environment — remove the conda-activation prompts inside the skills if you don't use one)
+- eNSP simulator running with devices already placed
+- [uv](https://github.com/astral-sh/uv) or pip
 
-### 安装
+### Install
 
 ```bash
-# 克隆仓库（通用版）
+# clone (general version)
 git clone https://github.com/JWM0203/ensp-skills.git
 cd ensp-skills
 
-# 或克隆 Trae 版
+# or the Trae version
 git clone -b for-trae https://github.com/JWM0203/ensp-skills.git
 cd ensp-skills
 
-# 安装依赖 (使用 uv)
+# install deps (uv)
 cd ensp
 uv sync
 
-# 或使用 pip
+# or pip
 pip install -e .
 ```
 
-### 配置 MCP 客户端
-
-在 Claude Code 或其他 MCP 客户端中配置：
+### Configure your MCP client
 
 ```json
 {
@@ -111,101 +113,101 @@ pip install -e .
 }
 ```
 
-### 基本使用
+### Basic usage
 
-#### 1. 初始化项目
-
-```
-请使用 init-project 工具扫描当前目录
-```
-
-#### 2. 加载拓扑文件
+#### 1. Initialize the project
 
 ```
-加载 topo/ 目录下的 .topo 文件，查看有哪些设备
+Use the init-project tool to scan the current directory
 ```
 
-#### 3. 测试设备连通性
+#### 2. Load a topology file
 
 ```
-测试所有设备的连通性
+Load the .topo file under topo/ and show me the devices
 ```
 
-#### 4. 配置设备
+#### 3. Test device connectivity
 
 ```
-配置 R1 的主机名为 Router1，并设置 GE0/0/0 接口 IP 为 192.168.1.1/24
+Test connectivity for all devices
 ```
 
-## MCP 工具列表
+#### 4. Configure a device
 
-| 工具名称 | 描述 |
+```
+Set R1's hostname to Router1 and configure GE0/0/0 with IP 192.168.1.1/24
+```
+
+## MCP tools
+
+| Tool | Description |
 |---------|------|
-| `init-project` | 初始化项目，扫描拓扑文件和配置文件 |
-| `load-topology` | 加载并解析 .topo 拓扑文件 |
-| `list-devices` | 列出所有已发现的设备 |
-| `get-topology-info` | 获取当前拓扑的摘要信息 |
-| `test-connectivity` | 测试设备的 Telnet/SSH 连通性 |
-| `configure-device-by-name` | 通过设备名称配置单个设备 |
-| `show-device-by-name` | 在设备上执行查询命令 |
-| `batch-configure` | 批量配置多个设备 |
-| `save-to-file` | 保存配置到文件 |
+| `init-project` | Initialize the project, scan topology and config files |
+| `load-topology` | Load and parse a `.topo` file |
+| `list-devices` | List all discovered devices |
+| `get-topology-info` | Get a summary of the current topology |
+| `test-connectivity` | Test Telnet/SSH reachability |
+| `configure-device-by-name` | Configure a single device by name |
+| `show-device-by-name` | Run a query command on a device |
+| `batch-configure` | Configure multiple devices in one call |
+| `save-to-file` | Save configuration to a file |
 
-## 使用示例
+## Usage examples
 
-### 示例 1：配置路由器网络
-
-```
-拓扑: R1 -- R2 -- R3 -- R4
-
-1. 加载拓扑发现 4 台 AR2220 路由器
-2. 配置主机名: R1, R2, R3, R4
-3. 配置接口 IP 地址
-4. 部署 OSPF 路由协议
-5. 验证 R1 和 R4 的 Loopback 接口互通
-```
-
-### 示例 2：配置交换机 VLAN
+### Example 1: router network
 
 ```
-1. 连接交换机 (端口 2004)
-2. 配置主机名为 SW1
-3. 创建 VLAN 10-20
-4. 配置接口 VLAN 归属
-5. 配置 VLANIF 接口 IP
+Topology: R1 -- R2 -- R3 -- R4
+
+1. Load the topology, discover 4x AR2220 routers
+2. Set hostnames: R1, R2, R3, R4
+3. Configure interface IPs
+4. Deploy OSPF
+5. Verify R1 and R4 Loopback reachability
 ```
 
-### 示例 3：完整网络自动化
-
-使用 `ensp-agent.skill.md` 中定义的 Agent 工作流：
+### Example 2: switch VLANs
 
 ```
-Step 1: 拓扑发现 (只读解析 .topo 文件)
+1. Connect to the switch (port 2004)
+2. Set hostname to SW1
+3. Create VLAN 10-20
+4. Assign interfaces to VLANs
+5. Configure VLANIF interface IPs
+```
+
+### Example 3: full network automation
+
+Using the Agent workflow defined in `ensp-agent.skill.md`:
+
+```
+Step 1: Topology discovery (read-only .topo parsing)
     ↓
-Step 2: 设备连接 (用户确认端口)
+Step 2: Device connection (user confirms ports)
     ↓
-Step 3: 配置部署 (应用配置)
+Step 3: Config deployment (apply configuration)
     ↓
-Step 4: 配置验证 (路由表/配置检查)
+Step 4: Config verification (routing table / config check)
 ```
 
-## 常用配置命令参考
+## Common config command reference
 
-### 接口配置
+### Interface configuration
 
 ```python
-# 配置接口 IP
+# configure interface IP
 interface GigabitEthernet 0/0/0
 ip address 192.168.1.1 255.255.255.0
 quit
 
-# 配置 Loopback 接口
+# configure Loopback
 interface LoopBack 0
 ip address 1.1.1.1 255.255.255.255
 quit
 ```
 
-### OSPF 配置
+### OSPF
 
 ```python
 ospf 1
@@ -216,83 +218,122 @@ quit
 quit
 ```
 
-### VLAN 配置
+### VLAN
 
 ```python
-# 批量创建 VLAN
+# batch-create VLANs
 vlan batch 10 to 20
 
-# 配置接口为 Access 模式
+# access mode
 interface GigabitEthernet 0/0/1
 port link-type access
 port default vlan 10
 quit
 
-# 配置接口为 Trunk 模式
+# trunk mode
 interface GigabitEthernet 0/0/24
 port link-type trunk
 port trunk allow-pass vlan 10 20
 quit
 ```
 
-## IP 地址规划建议
+## IP addressing suggestions
 
 ```
-设备互联地址: 10.0.XY.X/24
-  - X, Y 为相邻设备编号
-  - 例: R1-R2 连接使用 10.0.12.0/24
+Inter-device links: 10.0.XY.X/24
+  - X, Y are the two adjacent device numbers
+  - e.g. R1-R2 uses 10.0.12.0/24
 
-Loopback 地址: X.X.X.X/32
-  - X 为设备编号
-  - 例: R1 使用 1.1.1.1/32
+Loopback: X.X.X.X/32
+  - X is the device number
+  - e.g. R1 uses 1.1.1.1/32
 ```
 
-## 故障排除
+## Troubleshooting
 
-### 连接被拒绝
-- 检查 eNSP 设备是否已启动
-- 确认端口映射正确 (默认从 2000 开始)
+### Connection refused
+- Check the eNSP device is running
+- Confirm the port mapping (default starts at 2000)
 
-### 命令执行失败
-- 检查命令语法是否正确
-- 确认设备型号支持的命令集
+### Command execution fails
+- Check command syntax
+- Confirm the device model supports the command set
 
-### 编码问题
-- eNSP 使用 GBK 编码
-- 脚本已处理编码转换
+### Encoding issues
+- eNSP uses GBK encoding
+- The scripts already handle the conversion
 
-## 技术栈
+## Tech stack
 
-- **Python 3.10+** - 核心运行时
-- **MCP SDK** - Model Context Protocol 实现
-- **Paramiko** - SSH 连接支持
-- **Socket** - Telnet 连接支持
-- **XML** - .topo 文件解析
-
-## 贡献指南
-
-欢迎提交 Issue 和 Pull Request！
-
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启 Pull Request
-
-## 许可证
-
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
-
-## 相关项目
-
-- [ensp-lab-authoring](https://github.com/JWM0203/ensp-lab-authoring) - eNSP 备课全流程 skill：只给一个 `.topo`（零教程），自动推断实验设计 → 真机下发 → 验证排障 → 产出教程 docx + 总结 md + 架构图。底层的设备自动化即基于本项目。
-
-## 致谢
-
-- [华为 eNSP](https://support.huawei.com/enterprise/zh/tool/) - 网络模拟平台
-- [Model Context Protocol](https://modelcontextprotocol.io/) - MCP 协议规范
-- [Claude Code](https://claude.ai/code) - AI 编程助手
+- **Python 3.10+** — runtime
+- **MCP SDK** — Model Context Protocol implementation
+- **Paramiko** — SSH support
+- **Socket** — Telnet support
+- **XML** — `.topo` parsing
 
 ---
 
-**注意**: 本项目仅用于学习和测试目的，请勿在生产环境中使用。
+## Add-on skill: eNSP Lab Authoring
+
+> Full docs: [`ensp-lab-authoring/SKILL.md`](ensp-lab-authoring/SKILL.md) (canonical, English, agent-readable) · [`SKILL.zh.md`](ensp-lab-authoring/SKILL.zh.md) (Chinese mirror)
+
+Hand it a bare `.topo` with **no tutorial at all**, and this skill designs the lab on paper, deploys the config to real simulated devices over Telnet (reusing the core MCP tools above), verifies and debugs the result, then writes the teaching materials for you.
+
+```
+Phase 1          Phase 2         Phase 3          Phase 4           Phase 5
+Paper recon  →   Env precheck →  Deploy config →  Verify + debug →  Produce docs
+(topo XML)       (firewall,      (telnet to       (AP online,       (docx + md +
+ (vrpcfg.zip)     VBox zombies)   device, save)    DHCP, ping)       matplotlib png)
+```
+
+**Highlights**
+
+- **Zero-tutorial input** — a `.topo` (optionally with saved `vrpcfg.zip`) is all it needs; the lab design is inferred on paper *before* any device is touched.
+- **Real deployment, not dry-run** — configs go to live eNSP devices over Telnet, with hard safety rules (mandatory verification after every device, mandatory save, no blind `reboot`).
+- **Battle-tested against eNSP quirks** — VirtualBox zombie cleanup, AP2050 slow-boot / reboot traps, the R250D+STA WPA-handshake simulator bug, cross-subnet CAPWAP… `references/` is a field manual of failure modes and fixes.
+- **Teaching-grade output** — tutorial `.docx` (python-docx, consistent styling), summary `.md`, and matplotlib architecture diagrams. No cairo dependency, Windows-friendly.
+- **Validated on 6 real labs** — WLAN agile-distributed, bypass 3-layer networking, multi-SSID + WPA, roaming and more (labs 309, 313, 315–318).
+
+**Quickstart**
+
+```
+"This .topo has no tutorial — design the lab, run it, and produce the docx + summary."
+```
+
+or standalone:
+
+```bash
+pip install python-docx matplotlib Pillow
+python ensp-lab-authoring/scripts/parse_topo.py path/to/lab.topo -o guide.md
+```
+
+**Known limits**
+
+- eNSP R250D+STA has a simulator WPA-handshake bug; STA can't DHCP — use static IP for data-plane verification
+- eNSP AP2050 cannot be safely rebooted over Telnet — the skill saves config and asks you to reboot in the eNSP GUI
+
+---
+
+## Contributing
+
+Issues and Pull Requests are welcome!
+
+1. Fork this repo
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Acknowledgements
+
+- [Huawei eNSP](https://support.huawei.com/enterprise/zh/tool/) — the network simulation platform
+- [Model Context Protocol](https://modelcontextprotocol.io/) — the MCP spec
+- [Claude Code](https://claude.ai/code) — the AI coding assistant this was built with
+
+---
+
+**Note**: this project is for learning and testing purposes only — do not use it in production.
